@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 import rospy
 from std_msgs.msg import String 
+from ros1_test.msg import Position
 
 def callback(data):
-    rospy.loginfo("RECEIVED DATA: %s", data.data)
+    rospy.loginfo("%s X: %f Y: %f", data.message, data.x, data.y)
 
 def listener():
     rospy.init_node('Subscriber_Node', anonymous = True)
-    rospy.Subscriber('talking_topic', String, callback)
+    rospy.Subscriber('talking_topic', Position, callback)
     rospy.spin()
 
 if __name__=='__main__':
